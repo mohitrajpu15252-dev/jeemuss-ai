@@ -1,3 +1,15 @@
+function syncMobileViewportHeight() {
+    const visibleHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    document.documentElement.style.setProperty("--app-height", `${visibleHeight}px`);
+    window.scrollTo(0, 0);
+}
+
+syncMobileViewportHeight();
+if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncMobileViewportHeight);
+    window.visualViewport.addEventListener("scroll", syncMobileViewportHeight);
+}
+window.addEventListener("resize", syncMobileViewportHeight);
 const chatBox = document.getElementById("chat-box");
 const userInput = document.getElementById("user-input");
 const sendBtn = document.getElementById("send-btn");
@@ -120,7 +132,7 @@ async function sendMessage(customText = null) {
     const loadingContent = addMessage(
         '<div class="typing-dots"><span></span><span></span><span></span></div>',
         "bot-message",
-        "BHAI",
+        "JEEMUSS...❤️",
         true
     );
 
