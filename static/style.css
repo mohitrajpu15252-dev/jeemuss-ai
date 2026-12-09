@@ -1,0 +1,570 @@
+:root {
+    --bg: #111110;
+    --surface: #191917;
+    --surface-hover: #21211e;
+    --border: rgba(236, 234, 228, 0.09);
+    --border-strong: rgba(236, 234, 228, 0.18);
+    --text: #eceae4;
+    --text-muted: #8a877f;
+    --accent: #d6a868; /* Warm natural sand-gold */
+    --accent-dim: rgba(214, 168, 104, 0.14);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Tactile Paper/Film Grain Overlay */
+.grain-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 780px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Minimal Editorial Header */
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-name {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: var(--text);
+}
+
+.accent {
+    color: var(--accent);
+}
+
+.divider {
+    color: var(--border-strong);
+    font-weight: 300;
+}
+
+.status-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.live-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2.4s infinite ease-in-out;
+}
+
+.clear-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.clear-btn:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    background: var(--surface);
+}
+
+/* Chat Area */
+.chat-box {
+    flex: 1;
+    padding: 32px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    scroll-behavior: smooth;
+}
+
+.chat-box::-webkit-scrollbar {
+    width: 5px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 4px;
+}
+
+/* Welcome Screen */
+.welcome-screen {
+    margin: auto 0;
+    padding: 20px 0;
+    animation: fadeIn 0.5s ease;
+}
+
+.eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.welcome-screen h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 2.8rem;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.welcome-screen h2 em {
+    color: var(--accent);
+    font-style: italic;
+}
+
+.subtext {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    margin-bottom: 32px;
+    max-width: 460px;
+    line-height: 1.5;
+}
+
+/* 2x2 Prompt Cards */
+.prompt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.prompt-card {
+    position: relative;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.prompt-card:hover {
+    background: var(--surface-hover);
+    border-color: rgba(214, 168, 104, 0.4);
+    transform: translateY(-2px);
+}
+
+.card-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+}
+
+.card-desc {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.4;
+    padding-right: 18px;
+}
+
+.prompt-card .arrow {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.prompt-card:hover .arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+}
+
+/* Editorial Messages */
+.message {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 82%;
+    animation: slideUp 0.25s ease forwards;
+}
+
+.msg-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.msg-content {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.user-message {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.user-message .msg-content {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: 10px 10px 2px 10px;
+}
+
+.bot-message {
+    align-self: flex-start;
+    align-items: flex-start;
+    border-left: 2px solid var(--accent);
+    padding-left: 16px;
+}
+
+.bot-message .msg-meta .sender {
+    color: var(--accent);
+}
+
+/* Minimal Typing Indicator */
+.typing-dots {
+    display: inline-flex;
+    gap: 5px;
+    padding: 6px 0;
+}
+
+.typing-dots span {
+    width: 5px;
+    height: 5px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+/* Multi-Line Animated Command Bar */
+.input-wrapper {
+    padding: 16px 24px 26px;
+    background: linear-gradient(to top, var(--bg) 75%, transparent);
+}
+
+.input-container {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 10px 10px 10px 18px;
+    overflow: hidden;
+    transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+/* Cursor-tracking warm sand-gold spotlight inside search bar */
+.spot-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        240px circle at var(--mouse-x) var(--mouse-y),
+        rgba(214, 168, 104, 0.13),
+        transparent 75%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+.input-container:hover .spot-glow,
+.input-container:focus-within .spot-glow {
+    opacity: 1;
+}
+
+/* Sliding golden light-beam along top edge */
+.focus-beam {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), #f3d5a5, transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.input-container:focus-within {
+    border-color: rgba(214, 168, 104, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(214, 168, 104, 0.08);
+}
+
+.input-container:focus-within .focus-beam {
+    opacity: 1;
+    animation: beamSlide 2.4s ease-in-out infinite;
+}
+
+/* Keystroke pulse glow */
+.input-container.typing-pulse {
+    border-color: rgba(214, 168, 104, 0.78);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(214, 168, 104, 0.2);
+}
+
+#user-input {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 6px 0;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+#user-input::-webkit-scrollbar {
+    width: 4px;
+}
+#user-input::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 4px;
+}
+
+#user-input::placeholder {
+    color: #6b6861;
+}
+
+#send-btn {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    border-radius: 9px;
+    padding: 8px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#send-btn kbd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    opacity: 0.65;
+}
+
+#send-btn:hover {
+    background: var(--accent);
+    color: #111110;
+    box-shadow: 0 0 14px rgba(214, 168, 104, 0.35);
+}
+
+#send-btn:active {
+    transform: scale(0.95);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .prompt-grid {
+        grid-template-columns: 1fr;
+    }
+    .welcome-screen h2 {
+        font-size: 2.2rem;
+    }
+}
+
+@keyframes beamSlide {
+    0% { left: -60%; }
+    100% { left: 110%; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.3; }
+    40% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Bot ke messages ko clean Markdown layout dene ke liye */
+.bot-message .msg-content {
+    white-space: normal;
+}
+
+.bot-message .msg-content p {
+    margin-bottom: 10px;
+}
+
+.bot-message .msg-content p:last-child {
+    margin-bottom: 0;
+}
+
+.bot-message .msg-content ul,
+.bot-message .msg-content ol {
+    margin: 8px 0 10px 20px;
+}
+
+.bot-message .msg-content li {
+    margin-bottom: 4px;
+}
+
+.bot-message .msg-content strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Inline code (chhote words jaise `app.py`) */
+.bot-message .msg-content code {
+    background: rgba(255, 255, 255, 0.09);
+    color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-family: "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86rem;
+}
+
+/* Alag Dark Code Box (ChatGPT/Gemini Style) */
+.code-wrapper {
+    margin: 12px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #0d0d10;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    background: #18181c;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.75rem;
+    color: #a1a1aa;
+    text-transform: lowercase;
+}
+
+.copy-code-btn {
+    background: rgba(255, 255, 255, 0.07);
+    color: #e4e4e7;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.copy-code-btn:hover {
+    background: var(--accent);
+    color: #111110;
+    border-color: var(--accent);
+}
+
+.bot-message .msg-content pre {
+    margin: 0;
+    padding: 14px;
+    overflow-x: auto;
+    background: #0d0d10;
+    border-radius: 10px;
+}
+
+.bot-message .msg-content pre code {
+    background: transparent;
+    color: #e4e4e7;
+    padding: 0;
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+/* Important Information / Highlight Box (Blockquote) */
+.bot-message .msg-content blockquote {
+    margin: 12px 0;
+    padding: 12px 16px;
+    background: rgba(214, 168, 104, 0.08);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    color: #e4e4e7;
+    font-size: 0.92rem;
+}
